@@ -1,3 +1,4 @@
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from data.locators import SearchPageLocators
@@ -21,8 +22,7 @@ class SearchPage(BasePage):
         search_input.clear()
         search_input.send_keys(input_text)
 
-        search_button = self.wait.until(EC.element_to_be_clickable(self.locator.SEARCH_BUTTON))
-        search_button.click()
+        search_input.send_keys(Keys.ENTER)
 
         self.wait.until(EC.presence_of_all_elements_located(self.locator.RESULTS))
         self.driver.save_screenshot("results/results.png")
